@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    /* Futuristic Agora Dark Theme */
+    --background-deep: 211 67% 5%;        /* #0a0e14 - Main app background */
+    --background-surface: 215 28% 9%;     /* #111827 - Cards, sidebar */
+    --background-light: 215 25% 15%;      /* #1f2937 - Hover states */
+
+    --accent-primary: 180 100% 47%;       /* #00f2ea - Cyan glow */
+    --accent-secondary: 45 100% 50%;      /* #ffd700 - Gold verdict */
+
+    --text-primary: 0 0% 100%;            /* #ffffff - Main text */
+    --text-secondary: 215 14% 65%;        /* #9ca3af - Subtitles */
+
+    --border-subtle: 215 16% 25%;         /* #374151 - Dividers */
+
+    /* Tailwind-compatible variables */
+    --background: 211 67% 5%;
+    --foreground: 0 0% 100%;
+    --card: 215 28% 9%;
+    --card-foreground: 0 0% 100%;
+    --popover: 215 28% 9%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 180 100% 47%;
+    --primary-foreground: 211 67% 5%;
+    --secondary: 215 25% 15%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 215 25% 15%;
+    --muted-foreground: 215 14% 65%;
+    --accent: 180 100% 47%;
+    --accent-foreground: 211 67% 5%;
+    --destructive: 0 63% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 215 16% 25%;
+    --input: 215 16% 25%;
+    --ring: 180 100% 47%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+}
+
+/* Futuristic Agora Custom Styles */
+@layer components {
+  /* Glow effects for active elements */
+  .glow-primary {
+    box-shadow: 0 0 20px hsl(var(--accent-primary) / 0.5),
+                0 0 40px hsl(var(--accent-primary) / 0.3),
+                0 0 60px hsl(var(--accent-primary) / 0.1);
+  }
+
+  .glow-secondary {
+    box-shadow: 0 0 20px hsl(var(--accent-secondary) / 0.5),
+                0 0 40px hsl(var(--accent-secondary) / 0.3);
+  }
+
+  /* Pulsing animation for active speaker */
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 20px hsl(var(--accent-primary) / 0.6),
+                  0 0 40px hsl(var(--accent-primary) / 0.4);
+    }
+    50% {
+      box-shadow: 0 0 30px hsl(var(--accent-primary) / 0.8),
+                  0 0 60px hsl(var(--accent-primary) / 0.6);
+    }
+  }
+
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  /* Connector thread styling */
+  .connector-thread {
+    stroke: hsl(var(--accent-primary));
+    stroke-width: 2;
+    fill: none;
+    filter: drop-shadow(0 0 4px hsl(var(--accent-primary) / 0.8));
+  }
+
+  .connector-thread:hover {
+    stroke-width: 3;
+    filter: drop-shadow(0 0 8px hsl(var(--accent-primary)));
+  }
+
+  /* Verdict block styling */
+  .verdict-block {
+    border: 2px solid hsl(var(--accent-secondary));
+    background: linear-gradient(135deg,
+                hsl(var(--background-surface)) 0%,
+                hsl(var(--accent-secondary) / 0.05) 100%);
+  }
+
+  /* Avatar styles */
+  .avatar-ring {
+    border: 3px solid hsl(var(--accent-primary) / 0.3);
+  }
+
+  .avatar-ring-active {
+    border: 3px solid hsl(var(--accent-primary));
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  /* Smooth scrolling for discussion */
+  .discussion-scroll {
+    scroll-behavior: smooth;
+  }
+}
